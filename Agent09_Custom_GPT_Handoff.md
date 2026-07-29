@@ -1383,3 +1383,145 @@ ADR
 * security
 * audit
 * acceptance tests
+---
+
+## 26. Workflow Specification 완료
+
+2026-07-29에 Workflow Domain을 구현 가능한 계약으로 구체화한 Workflow Specification을 완료했다.
+
+### 완료된 문서
+
+#### `docs/04-Specification/0420-WorkflowSpecification.md`
+
+* 상태: GitHub `main` 반영 완료
+* 커밋: `4396bfe0c838643311660de4ed01080d51db6a1e`
+* Git blob SHA: `6a4e2a8e077c4e2a3eb6c6e0b187c37587090ead`
+* 확인된 문서 길이: 3380 lines
+* 커밋 메시지: `docs: define Agent09 workflow specification`
+
+`0420-WorkflowSpecification.md`는 `0320-WorkflowModel.md`를 기반으로 다음 계약을 정의한다.
+
+* Workflow Aggregate
+* Workflow Step Entity
+* Workflow identity와 version
+* Workflow states
+* Step states
+* Workflow Application Service
+* Workflow creation
+* Step creation과 amendment
+* dependency graph
+* cycle prevention
+* Workflow validation
+* readiness
+* Workflow start
+* scheduling evaluation
+* Step readiness
+* queueing
+* dispatch coordination
+* Execution attachment
+* Execution progress observation
+* result verification
+* Step completion
+* result rejection
+* retry scheduling
+* recovery
+* input waiting
+* approval waiting
+* blocking
+* suspension
+* cancellation
+* Step failure
+* Step skipping
+* Workflow failure
+* Workflow completion
+* replanning
+* Workflow revisions
+* archival
+* restoration
+* scheduling policy
+* concurrency policy
+* retry policy
+* recovery policy
+* completion policy
+* cancellation policy
+* Workflow Repository Port
+* Workflow queries
+* Workflow Events
+* dispatch idempotency
+* Event observation idempotency
+* concurrency handling
+* late result reconciliation
+* unknown external state
+* timeout
+* cancellation propagation
+* security
+* classification
+* secret handling
+* Human authority
+* audit
+* observability
+* persistence
+* outbox
+* inbox
+* read models
+* Task integration
+* Planning integration
+* Execution integration
+* Tool boundary
+* Agent boundary
+* Knowledge boundary
+* acceptance criteria
+* Domain tests
+* Application Service tests
+* scheduler tests
+* security tests
+* concurrency tests
+* recovery tests
+* migration and compatibility
+
+### 현재 문서 진행 상태
+
+Vision
+↓
+Architecture: 0210–0290 completed
+↓
+Domain: 0300–0370 completed
+↓
+Specification:
+
+* `0400-SpecificationOverview.md` completed
+* `0410-TaskSpecification.md` completed
+* `0420-WorkflowSpecification.md` completed
+* `0430-ExecutionSpecification.md` next
+
+↓
+API
+↓
+Implementation
+↓
+ADR
+
+### 다음 문서
+
+`docs/04-Specification/0430-ExecutionSpecification.md`
+
+`0430-ExecutionSpecification.md`는 `0330-ExecutionModel.md`를 기반으로 다음 계약을 정의한다.
+
+* Execution Aggregate
+* Execution Attempt
+* execution request
+* dispatch acceptance
+* Tool and model invocation coordination
+* timeout
+* cancellation
+* retry
+* recovery
+* unknown external state
+* result validation
+* Artifacts
+* evidence
+* persistence
+* Events
+* security
+* audit
+* acceptance tests
