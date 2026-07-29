@@ -1525,3 +1525,146 @@ ADR
 * security
 * audit
 * acceptance tests
+
+---
+
+## 27. Execution Specification 완료
+
+2026-07-30에 Execution Domain을 구현 가능한 계약으로 구체화한 Execution Specification을 완료했다.
+
+### 완료된 문서
+
+#### `docs/04-Specification/0430-ExecutionSpecification.md`
+
+* 상태: GitHub `main` 반영 완료
+* 커밋: `f32495b4e0b1276315e7f3434a4499d56435cb7f`
+* Git blob SHA: `523fc5abaafe4ce2d9d85dac3a7312ce1d229e8a`
+* 확인된 문서 길이: 1419 lines
+* 커밋 메시지: `docs: define Agent09 execution specification`
+
+`0430-ExecutionSpecification.md`는 `0330-ExecutionModel.md`를 기반으로 다음 계약을 정의한다.
+
+* Execution Aggregate
+* Execution Attempt Entity
+* Execution identity와 version
+* Execution states와 transitions
+* Execution Attempt states와 transitions
+* Architecture compatibility mapping
+* Execution Application Service
+* Execution commands
+* preparation
+* Tool resolution
+* dispatch coordination
+* progress observation
+* result collection
+* verification
+* result acceptance
+* failure classification
+* timeout
+* cancellation
+* retry
+* recovery
+* unknown external state
+* Host restart recovery
+* worker loss와 process crash recovery
+* optimistic concurrency
+* ownership lease와 dispatch lease
+* idempotency
+* prepared input
+* candidate result와 accepted result
+* late result와 duplicate result reconciliation
+* Artifacts와 evidence validation
+* Execution policies
+* Execution Repository Port
+* Integration Ports
+* Execution queries
+* read models
+* Execution Events
+* persistence
+* outbox
+* inbox
+* Workflow boundary
+* Tool boundary
+* Artifact와 repository boundary
+* security
+* authorization
+* classification
+* privacy
+* secret handling
+* Human authority
+* audit
+* observability
+* error model
+* acceptance criteria
+* Domain tests
+* Application Service와 Port tests
+* persistence와 Event tests
+* concurrency, idempotency, lease tests
+* recovery와 resilience tests
+* security와 architecture tests
+* query, read model, performance tests
+* compatibility와 migration
+
+### 주요 정합성 결정
+
+`0240-StateModel.md`의 초기 coarse-grained Execution 상태와 `0330-ExecutionModel.md`의 상세 상태 사이에 용어 차이가 확인되었다.
+
+`0430-ExecutionSpecification.md`는 다음과 같이 처리한다.
+
+* `0330-ExecutionModel.md`의 상세 Execution 및 Attempt 상태를 구현의 normative lifecycle로 사용한다.
+* `0240-StateModel.md`의 상태는 compatibility projection으로 명시적으로 매핑한다.
+* compatibility mapping은 추가 transition 권한을 부여하지 않는다.
+* mapping 제거 전 Architecture 문서 수정 또는 ADR과 migration 검토를 요구한다.
+* Attempt `AwaitingResult`의 누락된 outgoing transition은 evidence 기반 결과로 제한한다.
+* `ExecutionRecoveryCompleted`는 기존 evidence-bearing command가 생성하며, 별도 `CompleteExecutionRecovery` command 추가에는 Domain 변경이 필요하다.
+
+### 현재 문서 진행 상태
+
+Vision
+↓
+Architecture: 0210–0290 completed
+↓
+Domain: 0300–0370 completed
+↓
+Specification:
+
+* `0400-SpecificationOverview.md` completed
+* `0410-TaskSpecification.md` completed
+* `0420-WorkflowSpecification.md` completed
+* `0430-ExecutionSpecification.md` completed
+* `0440-ToolSpecification.md` next
+
+↓
+API
+↓
+Implementation
+↓
+ADR
+
+### 다음 문서
+
+`docs/04-Specification/0440-ToolSpecification.md`
+
+`0440-ToolSpecification.md`는 `0340-ToolModel.md`를 기반으로 다음 계약을 정의한다.
+
+* Tool Aggregate와 Tool Registration
+* Tool Capability
+* Tool Invocation
+* Tool Host Application Service
+* Tool discovery와 registration
+* trust와 compatibility
+* health와 lifecycle
+* capability resolution
+* invocation dispatch
+* input과 output validation
+* timeout과 cancellation
+* idempotency
+* isolation과 permission enforcement
+* local과 remote worker coordination
+* MCP Tool normalization
+* provider-neutral errors
+* persistence
+* Events
+* security
+* audit
+* acceptance tests
