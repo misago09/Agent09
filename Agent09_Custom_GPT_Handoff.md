@@ -1144,3 +1144,120 @@ Human Review
 현재 가장 유력한 첫 문서:
 
 > `docs/04-Specification/0400-SpecificationOverview.md`
+---
+
+## 24. Specification 단계 시작
+
+2026-07-29에 Agent09 문서 작업이 Specification 계층으로 진입했다.
+
+### 완료된 Specification 문서
+
+#### `docs/04-Specification/0400-SpecificationOverview.md`
+
+* 상태: GitHub `main` 반영 완료
+* 커밋: `98b3c867d55c23064cf0febdf92ef284cab283f5`
+* Git blob SHA: `89b29e74b00eaf1ac541295f98253f58533686f0`
+* 확인된 문서 길이: 2131 lines
+* 커밋 메시지: `docs: define Agent09 specification overview`
+
+`0400-SpecificationOverview.md`는 Architecture와 Domain을 구현 가능한 계약으로 전환하기 위한 Specification 계층의 기준 문서다.
+
+주요 범위:
+
+* Specification의 목적과 비목적
+* 문서 계층과 upstream precedence
+* Architecture 및 Domain traceability
+* Application Service 계약
+* Command 계약
+* Query 계약
+* Event 계약
+* Policy 계약
+* Repository Port 계약
+* Integration Port 계약
+* Validation 계약
+* State-transition 계약
+* Optimistic concurrency
+* Idempotency
+* Timeout
+* Cancellation
+* Retry
+* Recovery
+* Unknown external state
+* Error 계약
+* Authorization
+* Human authority
+* Approval
+* Classification
+* Secret handling
+* Audit
+* Persistence
+* Artifact
+* Read Model
+* Integration behavior
+* Local First
+* Frontier Escalation
+* Tool isolation
+* Memory와 Knowledge
+* Event delivery
+* Acceptance tests
+* Compatibility
+* Specification templates
+
+### Specification 문서 매핑
+
+* `0400-SpecificationOverview.md`
+* `0410-TaskSpecification.md`
+* `0420-WorkflowSpecification.md`
+* `0430-ExecutionSpecification.md`
+* `0440-ToolSpecification.md`
+* `0450-AgentSpecification.md`
+* `0460-KnowledgeSpecification.md`
+* `0470-EventSpecification.md`
+
+### 현재 문서 진행 상태
+
+Vision
+↓
+Architecture: 0210–0290 completed
+↓
+Domain: 0300–0370 completed
+↓
+Specification:
+
+* `0400-SpecificationOverview.md` completed
+* `0410-TaskSpecification.md` next
+
+↓
+API
+↓
+Implementation
+↓
+ADR
+
+### 다음 문서
+
+`docs/04-Specification/0410-TaskSpecification.md`
+
+`0410-TaskSpecification.md`는 `0310-TaskModel.md`를 기반으로 다음 구현 계약을 정의한다.
+
+* Task Application Service
+* Task commands
+* Task queries
+* Task Events
+* Task readiness
+* acceptance criteria
+* amendments
+* relationships
+* decomposition
+* blocking
+* input and approval waiting
+* cancellation
+* completion
+* reopening
+* optimistic concurrency
+* idempotency
+* authorization
+* classification
+* persistence
+* audit
+* acceptance tests
