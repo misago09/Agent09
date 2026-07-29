@@ -8,11 +8,12 @@
 | --- | --- |
 | Document | Contribution Guide |
 | Document ID | DEV-0620 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Engineering Team |
-| Depends On | Approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
-| Related | `BuildProcess.md`, `CodingStandard.md`, `TestingStrategy.md`, `ReleaseProcess.md` |
+| Authority | Contributor workflow guidance; Git, review, and document lifecycle authority remains with `AGENTS.md` and GOV-0050 |
+| Depends On | `AGENTS.md`, `docs/00-Governance/0050-DocumentationProcess.md`; approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
+| Related | `0650-DevelopmentOverview.md`, `BuildProcess.md`, `CodingStandard.md`, `TestingStrategy.md`, `ReleaseProcess.md` |
 | Last Updated | 2026-07-30 |
 
 ---
@@ -23,7 +24,7 @@ This guide defines how Humans and AI-assisted contributors propose, implement, r
 
 ## 2. Current State
 
-The repository is currently establishing its documentation baseline and has no approved .NET solution. Contributors MUST validate documentation and references now. The future `dotnet` workflow in `BuildProcess.md` becomes mandatory only after the solution and its supporting configuration are introduced.
+The repository is currently establishing its documentation baseline. No .NET solution, source project, or test project is currently present in the repository, and no implementation is approved. Contributors MUST validate documentation and references now. The future `dotnet` workflow in `BuildProcess.md` becomes mandatory only after the solution and its supporting configuration are introduced.
 
 No contributor should invent implementation structure to fill this gap. Source bootstrap requires approved Architecture and Specification alignment, practical test structure, and review of the first command-line build.
 
@@ -36,6 +37,8 @@ It does not grant merge, publication, deployment, protected-branch, external-dis
 ## 4. Authority and Conduct
 
 Humans own intent, architecture acceptance, security decisions, approval, and final acceptance. AI MAY analyze, draft, implement, and suggest tests, but MUST NOT approve its own change, broaden scope, bypass controls, expose data externally, or represent unverified output as fact.
+
+This guide does not independently define Git permission, branch protection, review authority, document status, or approval procedure. Contributors MUST follow `AGENTS.md` and `docs/00-Governance/0050-DocumentationProcess.md`; where this guide summarizes those rules, the governing sources control.
 
 Contributors MUST communicate assumptions, uncertainties, test gaps, generated content, and material risks. Reviews address the work, not the person. Security concerns SHOULD be reported through the project-approved private channel when public disclosure would increase risk; this document intentionally does not invent a concrete channel.
 
@@ -155,3 +158,27 @@ If a merged change causes harm, Humans retain authority to stop rollout, disable
 * [ ] Compatibility, migration, rollout, and rollback are documented where applicable.
 * [ ] Test gaps, assumptions, AI assistance, and residual risks are disclosed.
 * [ ] Required Human approvals are present and current.
+
+## 17. Semantic Ownership and Boundaries
+
+This guide owns the practical sequence and evidence expected from a contributor. It does not own product intent, architecture, Domain meaning, expected behavior, Git authority, review authority, document lifecycle, release approval, or deployment permission. Contributors defer those decisions to the applicable upstream owner, `AGENTS.md`, GOV-0050, and authorized Humans.
+
+## 18. Traceability
+
+Upstream, every contribution MUST identify the governing instruction, Vision outcome, Architecture and Domain owner, Specification or API contract, and applicable ADR or Governance rule. Status and approval MUST be represented exactly as declared by those sources.
+
+Downstream, change descriptions, document updates, implementation, tests, build evidence, review findings, migration records, and release records MUST preserve links to the initiating requirement or defect and to the exact revision reviewed. Contribution evidence does not itself grant merge, approval, publication, or release authority.
+
+## 19. References
+
+* `AGENTS.md`
+* `docs/00-Governance/0000-DocumentHierarchy.md`
+* `docs/00-Governance/0010-DocumentationStandard.md`
+* `docs/00-Governance/0020-NamingConvention.md`
+* `docs/00-Governance/0030-VersioningPolicy.md`
+* `docs/00-Governance/0050-DocumentationProcess.md`
+* `docs/01-vision/0001-Vision.md`
+* `docs/02-architecture/0250-LayerArchitecture.md`
+* `docs/03-Domain/0300-DomainOverview.md`
+* `docs/04-Specification/0400-SpecificationOverview.md`
+* `docs/06-Development/0650-DevelopmentOverview.md`

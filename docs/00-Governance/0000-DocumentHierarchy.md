@@ -8,7 +8,7 @@
 | --- | --- |
 | Document | Document Hierarchy |
 | Document ID | GOV-0000 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Maintainers |
 | Authority | Repository documentation governance baseline |
@@ -43,9 +43,12 @@ Governance and Security Constraints
               |
               v
 Vision -> Architecture -> Domain -> Specification -> API -> Implementation -> ADR
+              \_____________ Development Practice ______________/
 ```
 
 Governance is cross-cutting: it defines how documents are controlled. Security constraints are also cross-cutting and take precedence when an otherwise valid instruction would violate a mandatory control.
+
+Development is a cross-cutting downstream practice layer. It consumes applicable Architecture, Domain, Specification, API, ADR, and security requirements and owns build, coding, testing, contribution, and release practice. Development MUST NOT redefine upstream semantics, change authority precedence, grant approval, or treat successful build, test, contribution, or release activity as approval.
 
 | Layer | Primary question | Defines | Must not define |
 | --- | --- | --- | --- |
@@ -55,10 +58,13 @@ Governance is cross-cutting: it defines how documents are controlled. Security c
 | Domain | What do concepts mean? | ubiquitous language, Aggregates, invariants, states, Events | framework and provider choices |
 | Specification | What observable behavior is required? | commands, queries, policies, Ports, errors, acceptance | arbitrary technology choices |
 | API | How is a contract exposed? | transport, methods/endpoints, serialization, compatibility | weakened Domain or Specification rules |
+| Development | How is conforming engineering work performed and evidenced? | build, coding, testing, contribution, and release practice | upstream semantics, authority precedence, or approval |
 | Implementation | How is the approved contract realized? | code, configuration, migrations, tests | unauthorized changes to upstream meaning |
 | ADR | Why was a significant decision made? | context, options, decision, consequences | silent replacement of governing documents |
 
 ADR appears after Implementation in the established document map because ADRs preserve significant decisions across the lifecycle. An Approved ADR MAY authorize a scoped architectural or implementation decision, but the affected normative documents MUST be updated or explicitly reference the ADR. An ADR does not silently override Governance, security, or Vision.
+
+Development's cross-cutting placement does not add or reorder an authority level in Section 5. A Development document applies upstream requirements as engineering practice and evidence; it does not supersede the source that defines those requirements.
 
 ## 4. Canonical Locations
 

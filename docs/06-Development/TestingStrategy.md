@@ -8,22 +8,23 @@
 | --- | --- |
 | Document | Testing Strategy |
 | Document ID | DEV-0640 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Engineering Team |
-| Depends On | Approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture and Security `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
-| Related | `BuildProcess.md`, `CodingStandard.md`, `ContributionGuide.md`, `ReleaseProcess.md` |
+| Authority | Repository verification methods and evidence practice; Specifications own expected behavior |
+| Depends On | `AGENTS.md`, `docs/00-Governance/0000-DocumentHierarchy.md`, `docs/00-Governance/0050-DocumentationProcess.md`; approved `docs/01-vision/0001-Vision.md`; current Draft Architecture and Security `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
+| Related | `0650-DevelopmentOverview.md`, `BuildProcess.md`, `CodingStandard.md`, `ContributionGuide.md`, `ReleaseProcess.md` |
 | Last Updated | 2026-07-30 |
 
 ---
 
 ## 1. Purpose
 
-This strategy defines how Agent09 will prove correctness, boundary integrity, security, concurrency safety, recoverability, and acceptance. Tests are executable evidence for documented contracts; they do not replace Human judgment or authoritative documentation.
+This strategy defines how Agent09 will prove correctness, boundary integrity, security, concurrency safety, recoverability, and acceptance. Specifications own expected observable behavior; this strategy owns verification methods and evidence. Tests are executable evidence for documented contracts and do not replace Human judgment or authoritative documentation.
 
 ## 2. Current State
 
-The repository currently has no approved .NET solution, source, test projects, or selected test framework. The categories and gates below define the required future baseline. Current changes MUST be validated through document review, metadata and link checks, traceability review, and consistency with approved upstream documents. Test counts, coverage values, framework names, and project paths MUST NOT be invented before the source bootstrap defines them.
+No .NET solution, source project, or test project is currently present in the repository, no test framework is selected, and no implementation is approved. The categories and gates below define the required future baseline. Current changes MUST be validated through document review, metadata and link checks, traceability review, and consistency with approved upstream documents. Test counts, coverage values, framework names, and project paths MUST NOT be invented before the source bootstrap defines them.
 
 ## 3. Scope and Non-Goals
 
@@ -178,7 +179,9 @@ A test failure MUST preserve the test identity, seed or inputs, revision, enviro
 
 ## 14. Traceability
 
-Material tests SHOULD carry or be mapped to stable requirement, Specification, threat, ADR, and defect identifiers. The maintained trace must support both directions:
+Upstream, verification MUST derive expected behavior from the applicable Specification and preserve Architecture, Domain, security, Governance, and ADR constraints according to their status. A test expectation MUST NOT silently create or change product behavior.
+
+Downstream, test cases, fixtures, manual procedures, CI results, defect records, build evidence, and release evidence MUST identify the contract and exact revision or artifact they verify. Material tests SHOULD carry or be mapped to stable requirement, Specification, threat, ADR, and defect identifiers. The maintained trace must support both directions:
 
 ```text
 Requirement -> acceptance scenario -> test(s) -> build/release evidence
@@ -213,3 +216,22 @@ A change is test-complete only when:
 * [ ] Cancellation, timeout, failure, and rollback are not conflated.
 * [ ] Results distinguish passed, failed, skipped, quarantined, and retried tests.
 * [ ] Evidence binds to the exact revision and release artifact.
+
+## 17. Semantic Ownership and Boundaries
+
+This strategy owns selection of verification levels, test methods, evidence quality, and test-result reporting. Specifications own expected behavior; Domain owns invariants and meaning; Architecture owns boundaries; authorized Humans own acceptance and release decisions. Test code and passing results MUST NOT redefine those sources or grant approval.
+
+## 18. References
+
+* `AGENTS.md`
+* `docs/00-Governance/0000-DocumentHierarchy.md`
+* `docs/00-Governance/0010-DocumentationStandard.md`
+* `docs/00-Governance/0050-DocumentationProcess.md`
+* `docs/01-vision/0001-Vision.md`
+* `docs/02-architecture/0250-LayerArchitecture.md`
+* `docs/02-architecture/0290-SecurityArchitecture.md`
+* `docs/03-Domain/0300-DomainOverview.md`
+* `docs/04-Specification/0400-SpecificationOverview.md`
+* `docs/06-Development/0650-DevelopmentOverview.md`
+* `docs/07-ADR/ADR-0001.md`
+* `docs/07-ADR/ADR-0002.md`

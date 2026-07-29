@@ -16,7 +16,7 @@ The project is documentation-first. The repository currently defines the intende
 
 ## Current Status
 
-As of 2026-07-30, Agent09 has authored the initial documentation baseline through Specification `0470`. Git status and remote publication MUST be verified from the repository rather than inferred from this summary.
+As of 2026-07-30, Agent09 has authored the initial documentation baseline through Specification `0470` and a Draft API classification in `0500-APIOverview.md`. Git status and remote publication MUST be verified from the repository rather than inferred from this summary.
 
 | Layer | Repository state | Approval state |
 | --- | --- | --- |
@@ -25,14 +25,14 @@ As of 2026-07-30, Agent09 has authored the initial documentation baseline throug
 | Architecture | Canonical `0200`-`0290` set contains authored content | Draft |
 | Domain | `0300`-`0370` set authored and present | Draft |
 | Specification | `0400`-`0470` authored: overview, Task, Workflow, Execution, Tool, Agent, Knowledge, and Event | Draft |
-| API | No API documents currently present | Not started |
+| API | `0500-APIOverview.md` defines a proposed Draft classification; `0510`-`0580` are proposed and `0590` is Future/Blocked | Draft; classification approval pending |
 | Implementation | No established source implementation currently present | Not started |
-| Development | Initial Development guidance contains authored content | Draft |
+| Development | Legacy `DEV-0600`-`DEV-0640` guidance and `DEV-0650` classification contain authored content | Draft; classification approval pending |
 | ADR | `ADR-0001` and `ADR-0002` are retrospective proposed decision records | Draft |
 
 "Authored" or "complete" means the intended document content exists and has been checked as a deliverable. It does not mean `Approved`, `Implemented`, or `Released`. Document metadata is the source for approval status.
 
-The current task is content completion and review correction across the documentation set. Presence or content completion does not approve the Draft Specifications, ADRs, Governance, Architecture, or Development documents, and an untracked file is not part of committed history.
+The current documentation frontier is API and Development classification review. Presence or content completion does not approve Draft API, Specification, ADR, Governance, Architecture, or Development documents, and an untracked file is not part of committed history.
 
 ## Documentation Map
 
@@ -44,7 +44,7 @@ docs/
 |-- 02-architecture/              System structure and boundaries
 |-- 03-Domain/                    Domain meaning, ownership, and invariants
 |-- 04-Specification/             Implementation-ready behavioral contracts
-|-- 05-API/                       External interface contracts (planned)
+|-- 05-API/                       Draft API classification; contract documents proposed
 |-- 06-Development/               Build, coding, testing, and release guidance
 `-- 07-ADR/                       Architecture Decision Records
 ```

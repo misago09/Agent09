@@ -8,18 +8,19 @@
 | --- | --- |
 | Document | Coding Standard |
 | Document ID | DEV-0610 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Engineering Team |
-| Depends On | Approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
-| Related | `BuildProcess.md`, `ContributionGuide.md`, `TestingStrategy.md` |
+| Authority | Repository coding and implementation-quality practice; subordinate to Governance naming and upstream contracts |
+| Depends On | `AGENTS.md`; approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
+| Related | `0650-DevelopmentOverview.md`, `BuildProcess.md`, `ContributionGuide.md`, `TestingStrategy.md` |
 | Last Updated | 2026-07-30 |
 
 ---
 
 ## 1. Purpose and Current State
 
-This standard defines the minimum quality rules for future Agent09 C# 12 and .NET 8 source code. The repository currently contains no approved solution or production source; these rules govern source when it is introduced and guide review of the source bootstrap.
+This standard defines the minimum quality rules for future Agent09 C# 12 and .NET 8 source code. No .NET solution, source project, or test project is currently present in the repository, and no implementation is approved; these rules govern source when it is introduced and guide review of the source bootstrap.
 
 `MUST` and `MUST NOT` rules are enforceable through review, compiler settings, analyzers, architecture tests, or CI as tooling becomes available. Existing documentation remains authoritative over implementation convenience.
 
@@ -62,6 +63,8 @@ Production projects MUST target .NET 8 and C# 12, enable nullable reference type
 Source files MUST use the repository formatter. Manual style preferences MUST NOT conflict with formatter or analyzer configuration.
 
 ## 6. Naming and Organization
+
+All repository, document, Domain, contract, branch, commit, and C# naming MUST apply `docs/00-Governance/0020-NamingConvention.md`. This section narrows coding practice only and MUST NOT create alternate names for upstream concepts or stable identifiers.
 
 * Namespaces MUST communicate architectural ownership and MUST NOT imitate an external provider in Core.
 * Types and public members use `PascalCase`; parameters and local variables use `camelCase`; interfaces use the established `I` prefix.
@@ -159,3 +162,29 @@ Once source exists, CI MUST enforce formatter compliance, compiler warnings, ana
 * [ ] Diagnostics are useful, correlated, and redacted.
 * [ ] Dependencies and suppressions are justified.
 * [ ] Documentation and migration guidance are updated where required.
+
+## 18. Semantic Ownership and Boundaries
+
+This document owns coding practice for implementing existing contracts. Governance owns repository naming and documentation rules; Architecture and Domain own boundaries and meaning; Specifications and APIs own required and exposed behavior. Coding conventions MUST conform to those upstream contracts and MUST NOT alter them through implementation preference.
+
+## 19. Traceability
+
+Upstream, each coding rule derives from Governance, the approved Vision, canonical Architecture and Domain definitions, applicable Specifications, and accepted ADR decisions according to their status. A conflict or gap MUST be corrected at the owning layer rather than encoded silently.
+
+Downstream, source, project configuration, analyzers, architecture checks, code review, and tests MUST map material enforcement to this standard and the upstream contract being protected. Exceptions MUST remain traceable to their scope, rationale, owner, risk, removal condition, and any required ADR.
+
+## 20. References
+
+* `AGENTS.md`
+* `docs/00-Governance/0000-DocumentHierarchy.md`
+* `docs/00-Governance/0010-DocumentationStandard.md`
+* `docs/00-Governance/0020-NamingConvention.md`
+* `docs/00-Governance/0050-DocumentationProcess.md`
+* `docs/01-vision/0001-Vision.md`
+* `docs/02-architecture/0250-LayerArchitecture.md`
+* `docs/02-architecture/0290-SecurityArchitecture.md`
+* `docs/03-Domain/0300-DomainOverview.md`
+* `docs/04-Specification/0400-SpecificationOverview.md`
+* `docs/06-Development/0650-DevelopmentOverview.md`
+* `docs/07-ADR/ADR-0001.md`
+* `docs/07-ADR/ADR-0002.md`

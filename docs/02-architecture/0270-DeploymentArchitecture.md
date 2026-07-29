@@ -8,11 +8,11 @@
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Document     | Deployment Architecture                                                                                                                                                                                                                                                                                                                  |
 | Document ID  | ARC-0270                                                                                                                                                                                                                                                                                                                                 |
-| Version      | 1.0.0                                                                                                                                                                                                                                                                                                                                    |
+| Version      | 1.0.1                                                                                                                                                                                                                                                                                                                                    |
 | Status       | Draft                                                                                                                                                                                                                                                                                                                                    |
 | Owner        | Agent09 Architecture Team                                                                                                                                                                                                                                                                                                                |
 | Depends On   | `AGENTS.md`, `docs/01-vision/0001-Vision.md`, `docs/02-architecture/0210-SystemContext.md`, `docs/02-architecture/0220-ComponentModel.md`, `docs/02-architecture/0230-InteractionModel.md`, `docs/02-architecture/0240-StateModel.md`, `docs/02-architecture/0250-LayerArchitecture.md`, `docs/02-architecture/0260-DataArchitecture.md` |
-| Last Updated | 2026-07-29                                                                                                                                                                                                                                                                                                                               |
+| Last Updated | 2026-07-30                                                                                                                                                                                                                                                                                                                               |
 
 ---
 
@@ -2720,10 +2720,9 @@ These require later Deployment Specifications, Security Specifications, Developm
 * `docs/03-Domain/0300-DomainOverview.md`
 * `docs/04-Specification/0400-SpecificationOverview.md`
 * `docs/05-API/0500-APIOverview.md`
-* `docs/06-UI/0600-UIOverview.md`
-* `docs/07-Test/0700-TestStrategy.md`
-* `docs/08-Operations/0800-OperationsOverview.md`
-* `docs/09-Development/0900-DevelopmentOverview.md`
+* `docs/06-Development/0650-DevelopmentOverview.md`
+* `docs/06-Development/TestingStrategy.md`
+* Removed obsolete UI, Test, Operations, and Development paths remain only in Git history; they are not canonical locations or naming precedent.
 * Future Deployment Specifications
 * Future Operations runbooks
 * Future infrastructure code

@@ -1849,3 +1849,271 @@ Architecture documents refer to `docs/05-API/0500-APIOverview.md` as a downstrea
 3. Propose API document numbering and naming in accordance with Governance rules.
 4. Obtain Human approval for the API document set and authoring order.
 5. Author the first approved API document.
+
+---
+
+## 29. API Document Classification Drafted
+
+On 2026-07-30, the existing Governance, Architecture, Domain, and Specification documents were analyzed to define a proposed API documentation classification.
+
+For current API-layer planning, Section 29 supersedes the API status and next-step statements in Section 28. Earlier sections remain historical records.
+
+### Drafted Document
+
+#### `docs/05-API/0500-APIOverview.md`
+
+* Document ID: `API-0500`
+* Version: `0.1.0`
+* Status: Draft
+* Owner: Agent09 API Maintainers
+* Primary purpose: API classification, exposure, derivation, document boundaries, and authoring gates
+
+This document does not define a released API, transport, endpoint, serialized payload, status code, authentication vendor, SDK, provider, or implementation class.
+
+### Exposure Classification
+
+The proposed exposure categories are:
+
+* `Public`
+* `AuthenticatedClient`
+* `PrivilegedHuman`
+* `TrustedWorker`
+* `AuthenticatedIntegration`
+* `NotExposed`
+
+`NotExposed` is the default. Ordinary internal component collaboration, Domain operations, Repository Ports, provider Ports, Integration Ports, policies, and implementation symbols are not API surfaces merely because they exist.
+
+A `TrustedWorker` may receive assigned requests and report bounded observations. It does not gain registration, trust, lifecycle, recovery, cancellation, Workflow, Execution, Task, Approval, or Knowledge authority.
+
+### Proposed Initial API Document Set
+
+The following filenames and order are a Draft proposal pending explicit Human approval:
+
+```text
+0500-APIOverview.md
+0510-APIConventions.md
+0520-TaskAPI.md
+0530-WorkflowAPI.md
+0540-ExecutionAPI.md
+0550-ToolAPI.md
+0560-AgentReasoningAPI.md
+0570-KnowledgeAPI.md
+0580-EventIntegrationAPI.md
+```
+
+The proposed responsibilities are:
+
+* `0500`: classification, exposure model, derivation rules, document map, and gates
+* `0510`: shared request, result, error, identity, version, pagination, classification, and compatibility conventions
+* `0520`: selected Task Application use cases
+* `0530`: selected Workflow Application use cases
+* `0540`: selected Execution status, control, evidence, and recovery use cases
+* `0550`: selected Tool governance, catalog, and trusted-worker representations
+* `0560`: selected Agent, Reasoning Operation, and Escalation use cases
+* `0570`: selected Memory, Knowledge Candidate, Knowledge lifecycle, and governed retrieval use cases
+* `0580`: selected Integration Event exposure and representation mappings
+
+Every exposed operation must identify exactly one behavioral owner, its target Aggregate where applicable, upstream requirements, caller category, authorization, classification, idempotency, concurrency, timeout, cancellation, `Unknown`, compatibility, and excluded fields.
+
+### Proposed Future Allocation
+
+`0590-HostOperationsAdministrationAPI.md` is only a proposed Future/Blocked allocation.
+
+It remains blocked pending:
+
+* Configuration Specification
+* Identity and Authorization Specification
+* Observability Specification
+* Remote Worker Specification
+* upstream behavioral contracts that define each proposed Host or administration operation and exactly one owner
+* Human approval of the document allocation
+
+No Host Specification is assumed to exist, and the proposed number does not authorize an API, implementation, or exposure.
+
+### Explicitly Blocked or Omitted Surfaces
+
+The following surfaces remain `NotExposed` or Future/Blocked until their own upstream Specifications exist:
+
+* Context
+* Planning
+* Approval decisions, delegation, overrides, revocation, and administration
+* Artifact content and lifecycle API
+* Configuration
+* Identity and Authorization
+* Observability
+* Remote Worker administration
+* MCP Integration
+* Local Model Host
+* Frontier Provider
+* extension administration
+
+Current domain-area Application APIs may request approval and read or validate approval references or status only where an upstream Specification permits it. They do not own approval decisions or authority mutation.
+
+### Event Exposure Constraint
+
+`0470-EventSpecification.md` records unresolved Event naming differences between Domain and owning Specifications.
+
+`0580-EventIntegrationAPI.md` may draft exposure and representation rules, but affected public or separately versioned external Event names remain blocked until the upstream Event catalogs are reconciled. No silent alias is permitted.
+
+### Current Documentation Progress
+
+Vision: canonical `0001-Vision.md` Approved
+|
+Governance: `0000`-`0050` Draft content complete
+|
+Architecture: `0200`-`0290` Draft content complete
+|
+Domain: `0300`-`0370` Draft content complete
+|
+Specification: `0400`-`0470` Draft content complete
+|
+API: `0500-APIOverview.md` Draft content complete; classification approval pending
+|
+Development: initial Draft set content complete
+|
+ADR: `ADR-0001` and `ADR-0002` Draft content complete
+|
+Implementation: not started
+
+### Next Step
+
+The next decision is whether the Human approves the proposed API document classification and authoring order for Draft development.
+
+If approved, the next document is:
+
+`docs/05-API/0510-APIConventions.md`
+
+Approval to continue Draft authoring does not approve the resulting API contracts, expose an interface, select a transport, or authorize implementation or release.
+
+---
+
+## 30. Development Document Classification Drafted
+
+On 2026-07-30, the existing Development documents, Governance rules, Architecture delegations, and Specification verification requirements were analyzed to define a non-duplicative Development documentation classification.
+
+For current Development-layer planning, Section 30 supersedes the Development status statements in Sections 28 and 29. Earlier sections remain historical records.
+
+### Existing Identities Preserved
+
+The five existing Development documents already had stable Document IDs. Their exact filenames and IDs remain unchanged:
+
+| Document ID | Exact file | Classification |
+| --- | --- | --- |
+| `DEV-0600` | `docs/06-Development/BuildProcess.md` | Build and build-evidence practice |
+| `DEV-0610` | `docs/06-Development/CodingStandard.md` | Coding and implementation-quality practice |
+| `DEV-0620` | `docs/06-Development/ContributionGuide.md` | Contribution-time application of Governance workflow |
+| `DEV-0630` | `docs/06-Development/ReleaseProcess.md` | Release preparation and application of governed versioning |
+| `DEV-0640` | `docs/06-Development/TestingStrategy.md` | Verification strategy and test evidence |
+
+The unnumbered filenames predate the current numbered-file convention. They were not renamed because a cosmetic migration would create unnecessary link, identity, and history risk.
+
+### Drafted Classification Document
+
+#### `docs/06-Development/0650-DevelopmentOverview.md`
+
+* Document ID: `DEV-0650`
+* Version: `0.1.0`
+* Status: Draft
+* Owner: Agent09 Development Maintainers
+* Purpose: Development-layer classification, ownership, dependency, activation, review, and migration baseline
+
+The later `0650` number preserves the established `DEV-0600`-`DEV-0640` identities while adding a Development entry point. Numeric order does not change authority or required reading order.
+
+### Development Ownership Boundaries
+
+* `DEV-0650` owns Development classification, document boundaries, activation gates, and navigation.
+* `DEV-0600` owns repository build stages and build evidence, not the Build Tool Domain or deployment topology.
+* `DEV-0610` owns implementation-quality practice while applying Governance naming and upstream contracts.
+* `DEV-0620` applies `AGENTS.md` and Governance branch, review, merge, and document-lifecycle policy during contribution. It does not grant Git or approval authority.
+* `DEV-0640` owns verification methods, test categories, and evidence. Specifications own expected behavior and acceptance requirements.
+* `DEV-0630` applies governed versioning to release candidates and coordinates release evidence. Governance owns version semantics and document lifecycle; authorized Humans own release approval.
+
+Development is a cross-cutting downstream practice layer. It consumes applicable Architecture, Domain, Specification, API, ADR, and security requirements. It does not create product semantics, change Aggregate ownership, define external API behavior, grant approval, or authorize publication.
+
+### Existing Drafts Updated
+
+The five existing Development documents were updated narrowly to add:
+
+* accurate Authority metadata
+* `0650-DevelopmentOverview.md` as a related classification document
+* semantic ownership and boundary statements
+* upstream and downstream traceability
+* canonical references
+* factual current-state wording
+
+Their substantive guidance was preserved rather than duplicated or rewritten.
+
+### Current Repository State
+
+No .NET solution, source project, test project, SDK pin, dependency lock, package definition, extension package, CI implementation, executable artifact, or software release destination is currently present. No implementation is approved.
+
+Therefore:
+
+* documentation review, metadata, links, traceability, consistency, and scoped diff inspection are the currently available engineering evidence
+* future `dotnet`, build, test, package, CI, and release procedures are intended baselines, not claims of current execution
+* source or automation structure must not be invented merely to make Development guidance appear implemented
+* unavailable verification must be reported as unavailable, not passed
+
+### Proposed Future/Blocked Candidates
+
+The following are only proposed candidate allocations pending Human approval:
+
+| Candidate | Proposed file | Blocked scope |
+| --- | --- | --- |
+| `DEV-0660` | `0660-SolutionStructure.md` | Physical solution/project structure after an authorized source-bootstrap decision |
+| `DEV-0670` | `0670-DependencyManagement.md` | Dependency intake, provenance, locking, vulnerability, license, update, and retirement after a governed dependency model exists |
+| `DEV-0680` | `0680-ExtensionDevelopmentGuide.md` | Extension implementation practice after extension contracts, trust, lifecycle, packaging, and distribution decisions exist |
+
+These candidate labels do not authorize file creation, implementation, technology selection, or approval. `DEV-0690` and filename position `0690` remain unallocated.
+
+### Activation Gates
+
+Implementation-dependent Development guidance becomes actionable only after an authorized source-bootstrap change defines and verifies the applicable physical structure and command-line entry points without changing logical ownership.
+
+Separate activation gates apply to:
+
+* source bootstrap
+* build and CI
+* test projects and test execution
+* packages and extensions
+* publication and software release
+
+Successful documentation, build, test, commit, package creation, or local execution does not grant approval or publication authority.
+
+### Governance and Architecture Reconciliation
+
+The following related documents were updated:
+
+* `docs/00-Governance/0000-DocumentHierarchy.md`: Development is defined as a cross-cutting downstream practice layer without adding a new authority tier.
+* `docs/00-Governance/0020-NamingConvention.md`: the `DEV` prefix and legacy `DEV-0600`-`DEV-0640` mapping are recorded; `DEV-0650` is the current Draft allocation; `DEV-0660`-`DEV-0680` remain proposed candidates.
+* `docs/02-architecture/0270-DeploymentArchitecture.md`: stale Development and Test directory references were replaced with current canonical Development paths.
+* `docs/05-API/0500-APIOverview.md`: the stale-directory note was reconciled with the corrected Architecture reference.
+
+### Current Documentation Progress
+
+Vision: canonical `0001-Vision.md` Approved
+|
+Governance: `0000`-`0050` Draft content complete
+|
+Architecture: `0200`-`0290` Draft content complete
+|
+Domain: `0300`-`0370` Draft content complete
+|
+Specification: `0400`-`0470` Draft content complete
+|
+API: `0500-APIOverview.md` Draft content complete; classification approval pending
+|
+Development: `DEV-0600`-`DEV-0650` Draft content complete; classification approval pending
+|
+ADR: `ADR-0001` and `ADR-0002` Draft content complete
+|
+Implementation: not started
+
+### Next Decisions
+
+Two Draft classifications now require explicit Human decisions:
+
+1. whether to approve the proposed API document classification and authoring order in `API-0500`
+2. whether to approve the proposed Development classification in `DEV-0650`
+
+Approval of a classification permits governed continuation of document authoring within its scope. It does not automatically approve every related document, authorize source bootstrap, select technology, expose an API, or authorize implementation or release.

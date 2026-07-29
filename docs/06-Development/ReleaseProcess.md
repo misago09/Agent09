@@ -8,11 +8,12 @@
 | --- | --- |
 | Document | Release Process |
 | Document ID | DEV-0630 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Engineering Team |
-| Depends On | Approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture and Security `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
-| Related | `BuildProcess.md`, `ContributionGuide.md`, `TestingStrategy.md` |
+| Authority | Repository release preparation and evidence practice; versioning and document lifecycle follow GOV-0030 and GOV-0050 |
+| Depends On | `AGENTS.md`, `docs/00-Governance/0030-VersioningPolicy.md`, `docs/00-Governance/0050-DocumentationProcess.md`; approved `docs/01-vision/0001-Vision.md`; current Draft Governance `0000`-`0050`, Architecture and Security `0200`-`0290`, Domain `0300`-`0370`, Specification `0400`-`0470`, and ADR `ADR-0001`-`ADR-0002` baselines |
+| Related | `0650-DevelopmentOverview.md`, `BuildProcess.md`, `ContributionGuide.md`, `TestingStrategy.md` |
 | Last Updated | 2026-07-30 |
 
 ---
@@ -23,13 +24,13 @@ This document defines controlled releases for both Agent09 documentation and fut
 
 ## 2. Current State
 
-Agent09 currently has a documentation baseline but no approved software solution or executable artifact. Documentation releases can occur now. Software release stages and commands are a future baseline and MUST NOT be represented as operational until source, build, package, and deployment definitions exist and are approved.
+Agent09 currently has a documentation baseline. No .NET solution, source project, test project, or executable artifact is currently present in the repository, and no implementation is approved. Documentation releases can occur now. Software release stages and commands are a future baseline and MUST NOT be represented as operational until source, build, package, and deployment definitions exist and are approved.
 
 ## 3. Scope and Non-Goals
 
 This process covers document-set baselines, software packages and executables, release candidates, approvals, release evidence, publication, rollback, and post-release verification.
 
-It does not define a specific CI/CD product, hosting platform, artifact repository, deployment topology, service-level objective, or branch name. It does not authorize automatic production deployment or external disclosure.
+It does not define a specific CI/CD product, hosting platform, artifact repository, deployment topology, service-level objective, or branch name. It records required approval evidence but does not grant approval authority, authorize automatic production deployment, or authorize external disclosure.
 
 ## 4. Release Principles
 
@@ -43,7 +44,7 @@ It does not define a specific CI/CD product, hosting platform, artifact reposito
 
 ## 5. Semantic Versioning
 
-Agent09 software and versioned public contracts use `MAJOR.MINOR.PATCH` Semantic Versioning:
+GOV-0030 owns repository versioning policy, and GOV-0050 owns document lifecycle and change control. This process applies those policies to release preparation. Agent09 software and versioned public contracts use `MAJOR.MINOR.PATCH` Semantic Versioning:
 
 * `MAJOR` changes when an approved release introduces incompatible public contract, persisted-data, extension-contract, operational, or required behavior changes.
 * `MINOR` changes when backward-compatible capability is added.
@@ -97,6 +98,8 @@ A release candidate MUST satisfy all applicable conditions:
 * Every exception has owner, rationale, risk, compensating controls, approval, and expiry.
 
 ## 9. Approval Model
+
+This section identifies approval evidence required for release readiness; it does not create approver authority. Approval roles and decisions remain governed by applicable Governance, repository protection, organization policy, and explicit authorized Human decisions.
 
 At minimum, a general software release requires current Human approval from the release owner and an independent engineering reviewer. The following additional approvals are required when applicable:
 
@@ -181,6 +184,10 @@ The release owner MUST verify health, version, core Local operation, approval en
 
 ## 16. Traceability
 
+Upstream, each release MUST identify the governing GOV-0030 version decision, GOV-0050 lifecycle evidence, approved or explicitly accepted product contracts, applicable Architecture and Domain ownership, Specifications, APIs, ADRs, and authorized Human decisions.
+
+Downstream, immutable release records, artifact manifests, publication records, rollout evidence, rollback evidence, and corrective releases MUST preserve those links and bind them to the exact candidate. The deployment topology, when defined, remains an Architecture and operations concern rather than a release-process definition.
+
 The release record MUST connect:
 
 ```text
@@ -205,3 +212,22 @@ No release claim is complete if any required link is missing or points to a diff
 * [ ] Publication and destination state are authoritatively verified.
 * [ ] Post-release health and rollback signals are monitored.
 * [ ] Release evidence is retained and traceable.
+
+## 18. Semantic Ownership and Boundaries
+
+This document owns release preparation, evidence assembly, candidate integrity, publication verification, and rollback evidence. GOV-0030 owns versioning policy, GOV-0050 owns document lifecycle, authorized Humans own approval, and Architecture owns deployment topology. This process MUST apply those decisions without redefining or granting them.
+
+## 19. References
+
+* `AGENTS.md`
+* `docs/00-Governance/0000-DocumentHierarchy.md`
+* `docs/00-Governance/0010-DocumentationStandard.md`
+* `docs/00-Governance/0030-VersioningPolicy.md`
+* `docs/00-Governance/0050-DocumentationProcess.md`
+* `docs/01-vision/0001-Vision.md`
+* `docs/02-architecture/0270-DeploymentArchitecture.md`
+* `docs/02-architecture/0290-SecurityArchitecture.md`
+* `docs/04-Specification/0400-SpecificationOverview.md`
+* `docs/06-Development/0650-DevelopmentOverview.md`
+* `docs/07-ADR/ADR-0001.md`
+* `docs/07-ADR/ADR-0002.md`

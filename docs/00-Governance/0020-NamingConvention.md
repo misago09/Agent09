@@ -8,7 +8,7 @@
 | --- | --- |
 | Document | Naming Convention |
 | Document ID | GOV-0020 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Maintainers |
 | Authority | Repository naming baseline |
@@ -60,8 +60,8 @@ The established number ranges are:
 | `0200`-`0299` | Architecture | `0250-LayerArchitecture.md` |
 | `0300`-`0399` | Domain | `0330-ExecutionModel.md` |
 | `0400`-`0499` | Specification | `0430-ExecutionSpecification.md` |
-| `0500`-`0599` | API | Future API document |
-| `0600`-`0699` | Development | Numbering MAY be introduced when governed |
+| `0500`-`0599` | API | Current Draft: `0500-APIOverview.md` |
+| `0600`-`0699` | Development | Existing legacy identities, the current Draft allocation, and proposed candidates in Section 4.1 |
 | `ADR-NNNN` | Architecture decisions | `ADR-0001.md` |
 
 Rules:
@@ -73,6 +73,25 @@ Rules:
 - The approved `docs/01-vision/0001-Vision.md` is an established exception and MUST NOT be renamed merely to fit the range.
 - A document's filename and Document ID SHOULD remain stable across compatible revisions.
 
+### 4.1 Development Legacy Identity Map
+
+The existing Development documents have stable `DEV` identities even though their filenames predate the numbered-file convention. These legacy files MUST NOT be renamed merely to add their number.
+
+| Number and Document ID | Filename | State |
+| --- | --- | --- |
+| `0600`, `DEV-0600` | `BuildProcess.md` | Existing legacy filename |
+| `0610`, `DEV-0610` | `CodingStandard.md` | Existing legacy filename |
+| `0620`, `DEV-0620` | `ContributionGuide.md` | Existing legacy filename |
+| `0630`, `DEV-0630` | `ReleaseProcess.md` | Existing legacy filename |
+| `0640`, `DEV-0640` | `TestingStrategy.md` | Existing legacy filename |
+| `0650`, `DEV-0650` | `0650-DevelopmentOverview.md` | Current Draft allocation |
+| `0660`, `DEV-0660` | No filename assigned | Proposed Future/Blocked candidate allocation pending Human approval |
+| `0670`, `DEV-0670` | No filename assigned | Proposed Future/Blocked candidate allocation pending Human approval |
+| `0680`, `DEV-0680` | No filename assigned | Proposed Future/Blocked candidate allocation pending Human approval |
+| `0690` | No filename or Document ID assigned | Unallocated |
+
+The proposed `0660`-`0680` entries are candidate allocations only, not governed or assigned allocations. They require an applicable upstream need and explicit Human approval before assignment or document creation. `0690` remains available for a later governed allocation.
+
 ## 5. Document IDs
 
 | Layer | Prefix | Example |
@@ -82,6 +101,7 @@ Rules:
 | Domain | `DOM` | `DOM-0360` |
 | Specification | `SPEC` | `SPEC-0410` |
 | API | `API` | `API-0500` |
+| Development | `DEV` | `DEV-0650` |
 | ADR | `ADR` | `ADR-0002` |
 
 The document number and ID numeric portion SHOULD match. Existing documents without IDs need not be retrofitted outside an approved scope.

@@ -8,11 +8,12 @@
 | --- | --- |
 | Document | Build Process |
 | Document ID | DEV-0600 |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Status | Draft |
 | Owner | Agent09 Engineering Team |
-| Depends On | `docs/01-vision/0001-Vision.md`, Architecture documents `0200`-`0290`, `docs/04-Specification/0400-SpecificationOverview.md`, `docs/07-ADR/ADR-0001.md`, `docs/07-ADR/ADR-0002.md` |
-| Related | `CodingStandard.md`, `ContributionGuide.md`, `TestingStrategy.md`, `ReleaseProcess.md` |
+| Authority | Repository build process and build-evidence practice; subordinate to Governance and upstream product contracts |
+| Depends On | `AGENTS.md`, `docs/00-Governance/0000-DocumentHierarchy.md`, `docs/00-Governance/0050-DocumentationProcess.md`, `docs/01-vision/0001-Vision.md`, canonical Architecture `0200`-`0290`, Domain `0300`-`0370`, and Specification `0400`-`0470` baselines, `docs/07-ADR/ADR-0001.md`, `docs/07-ADR/ADR-0002.md` |
+| Related | `0650-DevelopmentOverview.md`, `CodingStandard.md`, `ContributionGuide.md`, `TestingStrategy.md`, `ReleaseProcess.md` |
 | Last Updated | 2026-07-30 |
 
 ---
@@ -25,7 +26,7 @@ Normative words `MUST`, `MUST NOT`, `SHOULD`, and `MAY` express requirement stre
 
 ## 2. Current Repository State
 
-Agent09 is currently documentation-first. At the time of this version, no approved .NET solution, source project, test project, SDK pin, dependency lock, or executable release artifact exists. Therefore:
+Agent09 is currently documentation-first. At the time of this version, no .NET solution, source project, test project, SDK pin, dependency lock, or executable release artifact is present in the repository, and no implementation is approved. Therefore:
 
 * Documentation validation and review are the current build-equivalent quality gates.
 * The commands in section 6 define the expected future baseline; they are not claims that those commands work today.
@@ -36,7 +37,7 @@ Agent09 is currently documentation-first. At the time of this version, no approv
 
 This process covers documentation checks, .NET dependency restore, formatting, compilation, automated tests, packaging, artifact integrity, CI evidence, and build-failure handling.
 
-It does not define deployment topology, select a CI vendor, select package registries, authorize production deployment, or replace acceptance and release approval.
+It does not define the Build Tool or build Capability as a Domain concept, define deployment topology, select a CI vendor, select package registries, authorize production deployment, or replace acceptance and release approval. Domain meaning and observable Tool behavior remain owned by the applicable Domain and Specification documents.
 
 ## 4. Build Principles
 
@@ -153,7 +154,9 @@ Build rollback means selecting and rebuilding a previously approved revision wit
 
 ## 11. Traceability
 
-Build evidence MUST identify the source revision and applicable requirement, specification, ADR, or change request. Release evidence MUST additionally identify test results, approvals, artifact digests, dependency inventory, known exceptions, and release version. A requirement that cannot be linked to a test or justified manual verification is not release-ready.
+Upstream, this process derives constraints from Governance, the approved Vision, canonical Architecture and Domain ownership, Specifications, and applicable ADRs. Build configuration MUST preserve those contracts and MUST NOT redefine Build Tool behavior.
+
+Downstream, repository build scripts, CI configuration, source-bootstrap files, build records, artifact manifests, and release evidence MUST cite this process and the requirements they verify. Build evidence MUST identify the source revision and applicable requirement, Specification, ADR, or change request. Release evidence MUST additionally identify test results, approvals, artifact digests, dependency inventory, known exceptions, and release version. A requirement that cannot be linked to a test or justified manual verification is not release-ready.
 
 ## 12. Change Checklist
 
@@ -168,3 +171,24 @@ Before proposing a build-related change, verify:
 * [ ] Artifact contents and digests are verified when packaging applies.
 * [ ] Failure and rollback behavior is documented.
 * [ ] Traceability and required approvals are recorded.
+
+## 13. Semantic Ownership and Boundaries
+
+This document owns the repository method for producing and recording build evidence. It does not own Build Tool Domain meaning, Capability semantics, expected product behavior, release approval, publication authority, or deployment topology. Those concerns remain with their canonical Domain, Specification, Governance, Architecture, and Human approval sources.
+
+## 14. References
+
+* `AGENTS.md`
+* `docs/00-Governance/0000-DocumentHierarchy.md`
+* `docs/00-Governance/0010-DocumentationStandard.md`
+* `docs/00-Governance/0030-VersioningPolicy.md`
+* `docs/00-Governance/0050-DocumentationProcess.md`
+* `docs/01-vision/0001-Vision.md`
+* `docs/02-architecture/0250-LayerArchitecture.md`
+* `docs/02-architecture/0290-SecurityArchitecture.md`
+* `docs/03-Domain/0340-ToolModel.md`
+* `docs/04-Specification/0400-SpecificationOverview.md`
+* `docs/04-Specification/0440-ToolSpecification.md`
+* `docs/06-Development/0650-DevelopmentOverview.md`
+* `docs/07-ADR/ADR-0001.md`
+* `docs/07-ADR/ADR-0002.md`
