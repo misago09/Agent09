@@ -1261,3 +1261,125 @@ ADR
 * persistence
 * audit
 * acceptance tests
+---
+
+## 25. Task Specification 완료
+
+2026-07-29에 Task Domain을 구현 가능한 계약으로 구체화한 Task Specification을 완료했다.
+
+### 완료된 문서
+
+#### `docs/04-Specification/0410-TaskSpecification.md`
+
+* 상태: GitHub `main` 반영 완료
+* 커밋: `034c9113dc1af9b80279bbdabc51aec18795da62`
+* Git blob SHA: `328dac474ee4409bc35401581d162c87e2b18123`
+* 확인된 문서 길이: 2788 lines
+* 커밋 메시지: `docs: define Agent09 task specification`
+
+`0410-TaskSpecification.md`는 `0310-TaskModel.md`를 기반으로 다음 계약을 정의한다.
+
+* Task Aggregate 계약
+* Task Application Service
+* Task identity와 version
+* Task states와 transitions
+* Task creation
+* readiness validation
+* activation
+* amendments
+* priority
+* ownership
+* classification
+* constraints
+* acceptance criteria
+* relationships
+* decomposition
+* input waiting
+* approval waiting
+* blocking
+* suspension
+* cancellation
+* failure
+* completion
+* reopening
+* archival
+* restoration
+* Task policies
+* Task Repository Port
+* Task queries
+* Task Events
+* idempotency
+* optimistic concurrency
+* timeout
+* cancellation propagation
+* security
+* classification
+* privacy
+* secret handling
+* audit
+* observability
+* persistence
+* outbox
+* integration boundaries
+* acceptance criteria
+* Domain tests
+* Application Service tests
+* persistence tests
+* security tests
+* concurrency tests
+* recovery tests
+* migration and compatibility
+
+### 현재 문서 진행 상태
+
+Vision
+↓
+Architecture: 0210–0290 completed
+↓
+Domain: 0300–0370 completed
+↓
+Specification:
+
+* `0400-SpecificationOverview.md` completed
+* `0410-TaskSpecification.md` completed
+* `0420-WorkflowSpecification.md` next
+
+↓
+API
+↓
+Implementation
+↓
+ADR
+
+### 다음 문서
+
+`docs/04-Specification/0420-WorkflowSpecification.md`
+
+`0420-WorkflowSpecification.md`는 `0320-WorkflowModel.md`를 기반으로 다음 계약을 정의한다.
+
+* Workflow Aggregate
+* Workflow Step
+* Workflow Application Service
+* validation
+* readiness
+* scheduling
+* dependency evaluation
+* approval waiting
+* input waiting
+* dispatch coordination
+* Execution attachment
+* verification
+* retry
+* recovery
+* replanning
+* blocking
+* suspension
+* cancellation
+* completion
+* concurrency
+* idempotency
+* persistence
+* Events
+* security
+* audit
+* acceptance tests
