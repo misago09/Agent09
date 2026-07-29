@@ -1668,3 +1668,184 @@ ADR
 * security
 * audit
 * acceptance tests
+
+---
+
+## 28. Documentation Gaps and Initial Specification Drafting
+
+On 2026-07-30, the handoff document was compared with the actual repository. Empty or not-yet-authored target documents were identified, reviewed, and drafted.
+
+### Scope Decision
+
+This work covered the following identified target documents:
+
+* empty documents explicitly requested by the handoff document
+* the Governance, Vision compatibility, Architecture Overview, Development, and ADR files identified in the repository
+* the missing `0440`-`0470` documents from the initial Specification set listed by Draft `0400-SpecificationOverview.md`
+
+The following items were excluded from this work:
+
+* Architecture documents `0210`-`0290`, which already had substantial content
+* Domain documents `0300`-`0370`, which already had substantial content
+* Specification documents `0400`-`0430`, which were already authored
+* the malformed duplicates `docs/00-Governance/0210-SystemContext.md` and `0220-ComponentModel.md`
+* the historical documents under `docs/02-architecture/old/`
+* API documents, whose filenames and contract set have not yet been defined
+
+Documents marked `Draft` remain Draft: completing or committing their content does not make them approved, implemented, or released, and no Draft document was changed to `Approved` without Human approval. Local and remote Git state must be verified directly.
+
+### Root and Governance Documents Drafted
+
+* `AGENTS.md`
+* `README.md`
+* `docs/00-Governance/0000-DocumentHierarchy.md`
+* `docs/00-Governance/0010-DocumentationStandard.md`
+* `docs/00-Governance/0020-NamingConvention.md`
+* `docs/00-Governance/0030-VersioningPolicy.md`
+* `docs/00-Governance/0040-Glossary.md`
+* `docs/00-Governance/0050-DocumentationProcess.md`
+
+Primary content:
+
+* precedence of mandatory law, security controls, repository protection, and organization policy
+* Human product authority within authorized scope
+* document hierarchy and authority precedence
+* `Draft`, `Review`, `Approved`, `Implemented`, `Deprecated`, `Superseded`, and `Archived` statuses
+* separation of content completion from approval
+* naming, versioning, traceability, review, approval, and Git verification procedures
+* the C# 12 and .NET 8 implementation baseline
+* Architecture, Domain, Application, Infrastructure, and Integration boundaries
+* Local First and Frontier disclosure controls
+
+### Vision and Architecture Documents Drafted
+
+* `docs/01-vision/0100-Vision.md`
+* `docs/02-architecture/0200-ArchitectureOverview.md`
+
+`0100-Vision.md` is not a second Vision. It is a compatibility document with `Status: Superseded`; the Approved canonical Vision is `docs/01-vision/0001-Vision.md`, version `1.1.0`.
+
+`0200-ArchitectureOverview.md` does not redefine the `0210`-`0290` Architecture set. It consolidates the following topics:
+
+* system purpose and quality goals
+* core components and ownership
+* primary interaction flow
+* state, data, deployment, extension, and security architecture
+* layers and dependency direction
+* Local First and Frontier escalation
+* failure, recovery, and unknown external state
+* traceability and architecture invariants
+
+### Specification Documents Drafted
+
+#### `docs/04-Specification/0440-ToolSpecification.md`
+
+* Status: Draft content complete
+* Document ID: `SPEC-0440`
+* Primary Domain Source: `docs/03-Domain/0340-ToolModel.md`
+* Tool Registration Aggregate
+* Tool Invocation Aggregate
+* Tool Capability
+* discovery, validation, trust, registration, health, compatibility
+* resolution, dispatch, timeout, cancellation, recovery, Unknown
+* local, remote worker, MCP, process, and desktop Tool boundaries
+* isolation, permissions, idempotency, leases
+* commands, queries, Events, policies, Ports, persistence, tests
+
+#### `docs/04-Specification/0450-AgentSpecification.md`
+
+* Status: Draft content complete
+* Document ID: `SPEC-0450`
+* Primary Domain Source: `docs/03-Domain/0350-AgentModel.md`
+* Agent Registration Aggregate
+* Reasoning Operation Aggregate
+* Escalation Aggregate
+* Model Invocation
+* Local First model selection
+* mandatory Human approval for Frontier disclosure
+* immutable Disclosure Package and provider binding
+* output normalization, validation, acceptance, provenance
+* prompt injection, Context poisoning, classification, secrets
+* retry, timeout, cancellation, recovery, Unknown, late response
+* commands, queries, Events, policies, Ports, persistence, tests
+
+#### `docs/04-Specification/0460-KnowledgeSpecification.md`
+
+* Status: Draft content complete
+* Document ID: `SPEC-0460`
+* Primary Domain Source: `docs/03-Domain/0360-KnowledgeModel.md`
+* Memory Aggregate
+* Knowledge Candidate Aggregate
+* Knowledge Entry and immutable Knowledge Version
+* provenance, authority, classification, validation, approval
+* promotion, publication, conflict, review, supersession, invalidation
+* governed retrieval and non-authoritative derived indexes
+* retention, redaction, deletion, restoration
+* commands, queries, Events, policies, Ports, persistence, tests
+
+#### `docs/04-Specification/0470-EventSpecification.md`
+
+* Status: Draft content complete
+* Document ID: `SPEC-0470`
+* Primary Domain Source: `docs/03-Domain/0370-EventModel.md`
+* Domain, Integration, Audit, Operational, Projection, External Event
+* canonical Event Envelope
+* state and outbox atomicity
+* publisher, subscriber, inbox, at-least-once delivery
+* exactly-once business effect
+* schema catalog and `MAJOR.MINOR.PATCH` compatibility
+* replay, dead letter, projection rebuild, external ingestion
+* Event family traceability and Draft compatibility gap inventory
+* commands, queries, read models, Ports, security, tests
+
+### Development Documents Drafted
+
+* `docs/06-Development/BuildProcess.md`
+* `docs/06-Development/CodingStandard.md`
+* `docs/06-Development/ContributionGuide.md`
+* `docs/06-Development/ReleaseProcess.md`
+* `docs/06-Development/TestingStrategy.md`
+
+The repository currently has no buildable .NET solution, so no successful build is claimed. The Development documents define Draft guidance for a future C# 12 and .NET 8 implementation.
+
+### ADR Documents Drafted
+
+* `docs/07-ADR/ADR-0001.md`: Local First with Governed Frontier Escalation
+* `docs/07-ADR/ADR-0002.md`: Separate Workflow Coordination, Execution Management, and Tool Invocation
+
+Both ADRs are retrospective proposals that organize decisions from existing documents, and both have `Status: Draft`. Neither is represented as `Approved` or `Accepted` without explicit Human approval.
+
+### Current Documentation Progress
+
+For current operational planning, Section 28 supersedes older "current status" and "next document" snapshots in this handoff; those earlier sections remain unchanged as historical records.
+
+Vision: canonical `0001-Vision.md` Approved
+|
+Governance: `0000`-`0050` Draft content complete
+|
+Architecture: `0200`-`0290` Draft content complete
+|
+Domain: `0300`-`0370` Draft content complete
+|
+Specification: `0400`-`0470` Draft content complete
+|
+API: document set not yet defined
+|
+Development: initial Draft set content complete
+|
+ADR: `ADR-0001` and `ADR-0002` Draft content complete
+|
+Implementation: not started
+
+### Next Steps
+
+Draft content has been authored for the initial Specification set through `0400`-`0470`, as listed by Draft `0400-SpecificationOverview.md`.
+
+The next step is to define the API-layer document set, numbering, and externally visible contract scope in alignment with Governance and the drafted Specification content.
+
+Architecture documents refer to `docs/05-API/0500-APIOverview.md` as a downstream candidate, but the complete API document set and detailed filenames have not yet been defined or approved. Before authoring the next document:
+
+1. Consolidate downstream API traceability from Specifications `0400`-`0470`.
+2. Define the boundary between external contracts and internal Application contracts.
+3. Propose API document numbering and naming in accordance with Governance rules.
+4. Obtain Human approval for the API document set and authoring order.
+5. Author the first approved API document.
